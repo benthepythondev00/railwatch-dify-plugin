@@ -1,0 +1,218 @@
+{
+  "captured_at_utc": "2026-12-20T21:01:13Z",
+  "dify_plugin_version": "0.11.1",
+  "endpoint": "https://alerts.listingrail.com/mcp",
+  "probe_header": "X-IE-Probe: 1",
+  "health": {
+    "status": "ok",
+    "brand": "RailWatch",
+    "baseUrl": "https://alerts.listingrail.com",
+    "verticals": 88,
+    "pseoPages": 30,
+    "activeWatches": 64,
+    "sharedQueries": 44,
+    "upstreamFetchesSaved": 264,
+    "totalUsers": 49,
+    "users30d": 49,
+    "paidUsers": 3
+  },
+  "search_change_monitors": {
+    "arguments": {
+      "query": "rent drops"
+    },
+    "count": 15,
+    "ids": [
+      "vertical:real-estate-rent-drops",
+      "vertical:best-buy-open-box-drops",
+      "vertical:cars-com-alerts",
+      "vertical:airbnb-search-saas",
+      "vertical:amazon-bestsellers-saas",
+      "vertical:bestbuy-saas",
+      "vertical:craigslist-real-estate-saas",
+      "vertical:listingrail-saas",
+      "vertical:managed-data-feed-saas",
+      "vertical:rentcafe-apartments-saas",
+      "vertical:us-real-estate-api-realtor-com-zillow-saas",
+      "vertical:zillow-detail-saas",
+      "vertical:zoopla-saas",
+      "vertical:zumper-rental-saas",
+      "dataset:real-estate-rent-drops"
+    ],
+    "first": {
+      "id": "vertical:real-estate-rent-drops",
+      "title": "Real Estate Rent & Price Drops — RailWatch Monitor",
+      "url": "https://alerts.listingrail.com/monitors/real-estate-rent-drops/",
+      "text": "Track Zumper, Redfin and PadMapper rental searches for new apartments and rent drops by percent or budget. Email, Slack, Discord or webhook alerts from $0/mo."
+    },
+    "text_head": "RailWatch: 15 match(es) for query 'rent drops'.\n- vertical:real-estate-rent-drops | Real Estate Rent & Price Drops — RailWatch Monitor | https://alerts.listingrail.com/monitors/real-estate-rent-drops/\n  Track Zumper, Redfin and PadMapper rental searches for new apartments and rent drops by percent o"
+  },
+  "fetch_railwatch_record": {
+    "arguments": {
+      "id": "vertical:real-estate-rent-drops"
+    },
+    "id": "vertical:real-estate-rent-drops",
+    "title": "Real Estate Rent & Price Drops",
+    "url": "https://alerts.listingrail.com/monitors/real-estate-rent-drops/",
+    "metadata": {
+      "type": "vertical",
+      "slug": "real-estate-rent-drops",
+      "brand": "RailWatch by Listingrail"
+    },
+    "text_len": 1836,
+    "text_preview": "{\"description\": \"Track Zumper, Redfin and PadMapper rental searches for new apartments and rent drops by percent or budget. Email, Slack, Discord or webhook alerts from $0/mo.\", \"tracked_fields\": [\"price_min\", \"price_max\", \"beds_min\", \"beds_max\", \"baths_min\", \"date_available\", \"url\"], \"sample_diffs\": [{\"identity\": \"listing:zmp-4891204\", \"change_type\": \"price_drop\", \"title\": \"The Bowie Residences — 2 Bed / 2 Bath (Downtown Austin)\", \"previous_price\": 2650, \"current_price\": 2375, \"delta_amount\": -"
+  },
+  "list_monitor_verticals": {
+    "arguments": {
+      "query": "rent"
+    },
+    "count": 7,
+    "slugs": [
+      "real-estate-rent-drops",
+      "craigslist-real-estate-saas",
+      "listingrail-saas",
+      "rentcafe-apartments-saas",
+      "us-real-estate-api-realtor-com-zillow-saas",
+      "zoopla-saas",
+      "zumper-rental-saas"
+    ],
+    "brand": "RailWatch by Listingrail",
+    "mcpHub": "https://alerts.listingrail.com/mcp/"
+  },
+  "get_vertical_details": {
+    "arguments": {
+      "slug": "real-estate-rent-drops"
+    },
+    "slug": "real-estate-rent-drops",
+    "name": "Real Estate Rent & Price Drops",
+    "tracked_fields": [
+      "price_min",
+      "price_max",
+      "beds_min",
+      "beds_max",
+      "baths_min",
+      "date_available",
+      "url"
+    ],
+    "fields_monitored": [
+      "price_min (minimum monthly rent in USD)",
+      "price_max (maximum monthly rent for multi-unit floorplans)",
+      "price_change_amount and price_change_percent (computed deterministic delta)",
+      "beds_min / beds_max and baths_min / baths_max",
+      "date_available (move-in availability window)",
+      "address, neighborhood, and canonical listing URL"
+    ],
+    "sample_diff_count": 4,
+    "sample_diff_first": {
+      "identity": "listing:zmp-4891204",
+      "change_type": "price_drop",
+      "title": "The Bowie Residences — 2 Bed / 2 Bath (Downtown Austin)",
+      "previous_price": 2650,
+      "current_price": 2375,
+      "delta_amount": -275,
+      "delta_pct": -10.38,
+      "meta": "2 bd · 2 ba · 1,084 sq ft · Available Dec 1",
+      "url": "https://www.zumper.com/apartments-for-rent/austin-tx",
+      "detected_at": "2026-11-24T10:15:00Z"
+    }
+  },
+  "get_1688_sample_alerts": {
+    "arguments": {
+      "change_type": "price_drop",
+      "limit": 2
+    },
+    "count": 1,
+    "vertical": "1688-image-search-saas",
+    "event_ids": [
+      "evt_1688_001"
+    ],
+    "first": {
+      "id": "evt_1688_001",
+      "vertical": "1688-image-search-saas",
+      "change_type": "price_drop",
+      "detected_at": "2026-12-09T09:15:00Z",
+      "title": "MagSafe Aluminum Foldable Travel Stand (3-in-1 Qi2) — Shenzhen Dongguan Factory",
+      "supplier_name": "Dongguan Keyuan Precision Electronics Co., Ltd.",
+      "supplier_years": 6,
+      "repeat_buyer_rate_pct": 38.4,
+      "previous_price_cny": 46.5,
+      "current_price_cny": 38.8,
+      "previous_price_usd": 6.41,
+      "current_price_usd": 5.35,
+      "delta_pct": -16.56,
+      "moq_before": 50,
+      "moq_after": 50,
+      "similarity_score": 0.96,
+      "url": "https://detail.1688.com/offer/782941052318.html",
+      "summary": "Tier-1 factory unit price dropped from ¥46.50 ($6.41) to ¥38.80 ($5.35) (-16.6%) at MOQ 50."
+    }
+  },
+  "get_pricing_plans": {
+    "plans": [
+      {
+        "name": "Free Trial",
+        "monthly_usd": 0,
+        "annual_usd": 0,
+        "max_watches": 3,
+        "min_interval_minutes": 360,
+        "channels": [
+          "email"
+        ]
+      },
+      {
+        "name": "Starter",
+        "monthly_usd": 9,
+        "annual_usd": 86,
+        "max_watches": 10,
+        "min_interval_minutes": 15,
+        "channels": [
+          "email",
+          "slack",
+          "discord",
+          "telegram"
+        ]
+      },
+      {
+        "name": "Pro",
+        "monthly_usd": 29,
+        "annual_usd": 278,
+        "max_watches": 35,
+        "min_interval_minutes": 5,
+        "channels": [
+          "email",
+          "slack",
+          "discord",
+          "telegram",
+          "webhook"
+        ]
+      },
+      {
+        "name": "Agency",
+        "monthly_usd": 99,
+        "annual_usd": 950,
+        "max_watches": 150,
+        "min_interval_minutes": 5,
+        "channels": [
+          "email",
+          "slack",
+          "discord",
+          "telegram",
+          "webhook"
+        ]
+      }
+    ],
+    "pricingUrl": "https://alerts.listingrail.com/#pricing"
+  },
+  "create_free_monitor_invalid_email": {
+    "arguments": {
+      "email": "not-an-email",
+      "query": "Austin TX",
+      "vertical_slug": "real-estate-rent-drops"
+    },
+    "tool_text": "Error: provide a valid email address for alerts.",
+    "watch_created": false
+  },
+  "create_free_monitor_success_path": {
+    "status": "unit_tested_with_mocked_response",
+    "reason": "Live success path not run to avoid sending an unsolicited alert email or consuming a watch slot"
+  }
+}
