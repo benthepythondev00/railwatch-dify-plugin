@@ -1,0 +1,26 @@
+identity:
+  name: fetch_railwatch_record
+  author: listingrail
+  label:
+    en_US: Fetch RailWatch Record by ID
+  description:
+    en_US: Fetch the full tracked fields, sample diffs and canonical URL for a RailWatch record ID.
+description:
+  human:
+    en_US: Fetch the complete structured specification, tracked fields, sample diffs and canonical URL for a record ID returned by search_change_monitors.
+  llm: "Fetch one RailWatch record by the ID returned from search_change_monitors: a vertical such as vertical:real-estate-rent-drops, a sample dataset such as dataset:real-estate-rent-drops, or a sample 1688 alert such as alert:evt_1688_001. Returns the title, canonical URL, metadata and the structured description with tracked fields and sample field-level diffs for rent drops, Best Buy Open-Box, 1688 offers and other verticals."
+parameters:
+  - name: id
+    type: string
+    required: true
+    label:
+      en_US: Record ID
+    human_description:
+      en_US: Record ID from search_change_monitors such as vertical:real-estate-rent-drops, dataset:real-estate-rent-drops or alert:evt_1688_001.
+    llm_description: The record identifier returned by search_change_monitors, for example vertical:real-estate-rent-drops, dataset:real-estate-rent-drops or alert:evt_1688_001.
+    placeholder:
+      en_US: vertical:real-estate-rent-drops
+    form: llm
+extra:
+  python:
+    source: tools/fetch_railwatch_record.py

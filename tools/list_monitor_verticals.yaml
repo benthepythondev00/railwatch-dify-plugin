@@ -1,0 +1,27 @@
+identity:
+  name: list_monitor_verticals
+  author: listingrail
+  label:
+    en_US: List Live Change-Monitor Verticals
+  description:
+    en_US: List live RailWatch change-monitor verticals with slugs, tracked fields and configured status.
+description:
+  human:
+    en_US: List live RailWatch change-monitor verticals on alerts.listingrail.com, including rent drops, Best Buy Open-Box, 1688 image search, Amazon bestsellers, jobs, tech hiring, Reddit, Cars.com, Airbnb and Yahoo Finance. Filter by substring or return all.
+  llm: "List the live RailWatch change-monitor verticals available for monitoring, with each slug, name, configured flag, canonical product URL and tracked fields. Use this before create_free_monitor to pick a vertical slug whose configured flag is true, or when a user asks which sources and fields RailWatch supports. Optionally pass a substring such as 1688, price, rent, amazon or jobs to narrow the list."
+parameters:
+  - name: query
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Filter substring
+    human_description:
+      en_US: Optional substring filter on slug, name or description such as 1688, rent, price, amazon or jobs. Leave empty for all verticals.
+    llm_description: Optional case-insensitive substring filter matching the vertical slug, name or description (for example 1688, price, rent, amazon, jobs, reddit). Leave empty to list all verticals.
+    placeholder:
+      en_US: rent
+    form: llm
+extra:
+  python:
+    source: tools/list_monitor_verticals.py

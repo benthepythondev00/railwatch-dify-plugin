@@ -1,0 +1,27 @@
+identity:
+  name: search_change_monitors
+  author: listingrail
+  label:
+    en_US: Search Change Monitors & Sample Diffs
+  description:
+    en_US: Search live RailWatch change-monitor verticals, open sample datasets and 1688 factory diff events.
+description:
+  human:
+    en_US: Search across all live RailWatch change-monitor verticals, open sample datasets and 1688 factory diff events. Returns record IDs for fetch_railwatch_record.
+  llm: "Search the live RailWatch catalog of 88 change-monitor verticals, open sample datasets and 1688 factory diff events. Use this when a user asks what fields or sources RailWatch can monitor, or wants rent drops, Best Buy Open-Box arrivals, 1688 supplier price drops, job or tech-stack changes, Amazon bestsellers or market signals. Returns matching record IDs such as vertical:real-estate-rent-drops, dataset:real-estate-rent-drops or alert:evt_1688_001 with title, canonical URL and one-line description. Pass a returned ID to fetch_railwatch_record for full tracked fields and sample diffs."
+parameters:
+  - name: query
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Search query
+    human_description:
+      en_US: Keyword or topic such as rent drops, best buy open box, 1688, yahoo finance or reddit. Leave empty to browse the first matches.
+    llm_description: Keyword or topic to match across vertical slugs, names, descriptions, tracked fields and 1688 sample alerts (for example rent drops, best buy open box, 1688, yahoo finance, amazon, reddit).
+    placeholder:
+      en_US: rent drops, best buy open box, 1688
+    form: llm
+extra:
+  python:
+    source: tools/search_change_monitors.py

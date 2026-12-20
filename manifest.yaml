@@ -1,0 +1,39 @@
+version: 0.1.0
+type: plugin
+author: listingrail
+contact: hello@listingrail.com
+name: railwatch
+label:
+  en_US: RailWatch
+description:
+  en_US: "Search 88 live change-monitor verticals, inspect field-level price, stock, rent and hiring diffs, view sample 1688 factory alerts, read verified plans, and create a free RailWatch monitor."
+icon: icon.svg
+tags:
+  - business
+  - search
+  - finance
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/railwatch.yaml
+meta:
+  version: 0.1.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: "1.11.0"
+created_at: 2026-12-20T00:00:00Z
+privacy: PRIVACY.md
+repo: https://github.com/benthepythondev00/railwatch-dify-plugin
+verified: false
+network:
+  domains:
+    - alerts.listingrail.com

@@ -1,0 +1,27 @@
+identity:
+  name: get_vertical_details
+  author: listingrail
+  label:
+    en_US: Get Monitor Vertical Details & Sample Diffs
+  description:
+    en_US: Get tracked fields, polling fields, canonical URL and sample field-level diffs for one RailWatch vertical slug.
+description:
+  human:
+    en_US: Get the tracked fields, fields monitored, canonical product URL and up to four sample field-level diffs for one RailWatch vertical slug from list_monitor_verticals.
+  llm: "Get the full specification for one RailWatch vertical slug: description, tracked fields, fields monitored, canonical URL and sample field-level diffs (identity, change type, title, previous and current price, delta percent and source URL). Use this to explain exactly which fields a monitor watches or to show a real sample diff for rent drops, Best Buy Open-Box, 1688 image search, Amazon bestsellers, tech hiring and other verticals."
+parameters:
+  - name: slug
+    type: string
+    required: false
+    default: "1688-image-search-saas"
+    label:
+      en_US: Vertical slug
+    human_description:
+      en_US: Slug from list_monitor_verticals such as real-estate-rent-drops, best-buy-open-box-drops or 1688-image-search-saas.
+    llm_description: Vertical slug returned by list_monitor_verticals, for example real-estate-rent-drops, best-buy-open-box-drops or 1688-image-search-saas.
+    placeholder:
+      en_US: real-estate-rent-drops
+    form: llm
+extra:
+  python:
+    source: tools/get_vertical_details.py

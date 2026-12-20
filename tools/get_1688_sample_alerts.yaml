@@ -1,0 +1,53 @@
+identity:
+  name: get_1688_sample_alerts
+  author: listingrail
+  label:
+    en_US: Get 1688 Sample Factory Diffs
+  description:
+    en_US: Return sample 1688 Image Search and factory wholesale change-diff alert events with no key required.
+description:
+  human:
+    en_US: Return structured 1688 Image Search and factory wholesale change-diff sample events including CNY and USD unit price drops, MOQ reductions, supplier restocks and new lower-cost factory matches.
+  llm: "Return sample 1688 factory wholesale change-diff alert events with previous and current CNY and USD unit prices, MOQ before and after, supplier tenure, repeat-buyer rate, similarity score and offer URL. Filter by change type: price_drop, moq_drop, new_supplier or restock. No API key or account is required. These are sample events that show the RailWatch diff schema, not live alerts for a user's own watch."
+parameters:
+  - name: change_type
+    type: select
+    required: false
+    default: all
+    options:
+      - value: all
+        label:
+          en_US: All change types
+      - value: price_drop
+        label:
+          en_US: Unit price drop
+      - value: moq_drop
+        label:
+          en_US: MOQ reduction
+      - value: new_supplier
+        label:
+          en_US: New lower-cost supplier match
+      - value: restock
+        label:
+          en_US: Back in stock
+    label:
+      en_US: Change type
+    human_description:
+      en_US: Filter sample events by diff type. Use all to return every sample event.
+    llm_description: Optional diff type filter. Use all for every sample event, or price_drop, moq_drop, new_supplier, restock.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 4
+    min: 1
+    max: 10
+    label:
+      en_US: Event limit
+    human_description:
+      en_US: Maximum number of sample events to return, from 1 to 10.
+    llm_description: Maximum number of sample 1688 diff events to return, from 1 to 10.
+    form: llm
+extra:
+  python:
+    source: tools/get_1688_sample_alerts.py

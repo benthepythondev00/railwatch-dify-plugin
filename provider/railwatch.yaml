@@ -1,0 +1,23 @@
+identity:
+  author: listingrail
+  name: railwatch
+  label:
+    en_US: RailWatch
+  description:
+    en_US: "Live field-level change monitoring across 88 verticals: rent drops, Best Buy Open-Box, 1688 supplier offers, jobs, tech stacks, Amazon bestsellers and market signals. Public discovery, sample diffs, pricing and free monitor creation need no API key."
+  icon: icon.svg
+  tags:
+    - business
+    - search
+    - finance
+tools:
+  - tools/search_change_monitors.yaml
+  - tools/fetch_railwatch_record.yaml
+  - tools/list_monitor_verticals.yaml
+  - tools/get_vertical_details.yaml
+  - tools/get_1688_sample_alerts.yaml
+  - tools/get_pricing_plans.yaml
+  - tools/create_free_monitor.yaml
+extra:
+  python:
+    source: provider/railwatch.py

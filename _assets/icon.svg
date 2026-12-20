@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="RailWatch">
+  <rect width="64" height="64" rx="14" fill="#0f1117"/>
+  <path d="M14 42h10l6-20 8 20h12" fill="none" stroke="#4f83ff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50" cy="42" r="4" fill="#2dd4bf"/>
+</svg>

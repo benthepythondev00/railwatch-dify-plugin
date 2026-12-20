@@ -1,0 +1,15 @@
+identity:
+  name: get_pricing_plans
+  author: listingrail
+  label:
+    en_US: Get Verified RailWatch Pricing Plans
+  description:
+    en_US: Return verified live RailWatch pricing tiers, watch limits, check intervals and alert channels.
+description:
+  human:
+    en_US: Return verified live RailWatch pricing tiers (Free $0/mo, Starter $9/mo, Pro $29/mo, Agency $99/mo), annual rates, watch limits, check intervals and delivery channels.
+  llm: "Return the verified live RailWatch pricing plans from alerts.listingrail.com: Free Trial ($0/mo, 3 watches, 6-hour checks, email), Starter ($9/mo, 10 watches, 15-minute checks, email, Slack, Discord, Telegram), Pro ($29/mo, 35 watches, 5-minute checks, signed webhooks) and Agency ($99/mo, 150 watches, white-label and API). Include annual prices (20% off annual prepay), channels and brand-removal flags. Use this when a user asks what a plan costs or which channels a plan includes."
+parameters: []
+extra:
+  python:
+    source: tools/get_pricing_plans.py

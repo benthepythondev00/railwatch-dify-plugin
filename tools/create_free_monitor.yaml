@@ -1,0 +1,70 @@
+identity:
+  name: create_free_monitor
+  author: listingrail
+  label:
+    en_US: Create a Free RailWatch Change Monitor
+  description:
+    en_US: Create a live Free Trial RailWatch monitor with email alerts and no card required.
+description:
+  human:
+    en_US: Create a live Free Trial RailWatch monitor ($0/mo, 3 active watches, 6-hour check interval, email alerts, no card required). Requires an email address, a target query and a configured vertical slug from list_monitor_verticals. Returns the watch ID and magic dashboard link.
+  llm: "Create a free RailWatch change monitor for an email address and target query on a configured vertical from list_monitor_verticals. Use only after the user supplies an email address that should receive alerts and confirms the vertical slug and target (rental search, Best Buy SKU, 1688 product image URL, Amazon list, ticker, subreddit, city or job-board query as documented by list_monitor_verticals and get_vertical_details). Creates one watch on the free plan (3 watches, 6-hour checks, email alerts, no card). Returns watchId, intervalMinutes, plan, sharedSubscribers and a private dashboardUrl the user must keep secret."
+parameters:
+  - name: email
+    type: string
+    required: true
+    label:
+      en_US: Alert email address
+    human_description:
+      en_US: Email address that receives change alerts and the RailWatch magic dashboard link. Use an address the user owns.
+    llm_description: Email address that will receive RailWatch change alerts and the magic dashboard link. Ask the user for it before calling. The plugin sends it only to alerts.listingrail.com.
+    placeholder:
+      en_US: you@example.com
+    form: llm
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: Target to monitor
+    human_description:
+      en_US: Target URL, ticker, subreddit, city, product image URL or search query to monitor for the chosen vertical.
+    llm_description: Target to monitor on the chosen vertical, for example an apartment search URL or city, a Best Buy SKU or product URL, a 1688 product image URL, an Amazon Best Sellers URL, a stock ticker or a subreddit name. Check get_vertical_details for accepted formats.
+    placeholder:
+      en_US: "Austin TX 2 bed under 2500"
+    form: llm
+  - name: vertical_slug
+    type: string
+    required: true
+    label:
+      en_US: Vertical slug
+    human_description:
+      en_US: Configured vertical slug from list_monitor_verticals such as real-estate-rent-drops, best-buy-open-box-drops or 1688-image-search-saas.
+    llm_description: Configured vertical slug from list_monitor_verticals with configured=true, for example real-estate-rent-drops, best-buy-open-box-drops, tech-hiring-stack-alerts or 1688-image-search-saas.
+    placeholder:
+      en_US: real-estate-rent-drops
+    form: llm
+  - name: name
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Watch label
+    human_description:
+      en_US: Optional human-readable label for the monitor.
+    llm_description: Optional short label for the monitor such as Austin 2BR rent drop.
+    form: llm
+  - name: min_drop_pct
+    type: number
+    required: false
+    default: 5
+    min: 0
+    max: 100
+    label:
+      en_US: Minimum price drop percent
+    human_description:
+      en_US: Minimum percentage price drop before alerting. Defaults to 5 percent.
+    llm_description: Minimum percentage price drop before alerting, from 0 to 100. Defaults to 5.
+    form: llm
+extra:
+  python:
+    source: tools/create_free_monitor.py
